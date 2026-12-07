@@ -702,3 +702,27 @@ body{background:#fff}
 @media (min-width:901px){.a-hero::after{background:linear-gradient(90deg,rgba(7,26,48,.78),rgba(7,26,48,.45) 45%,rgba(7,26,48,.15) 75%),linear-gradient(180deg,rgba(7,26,48,.1),rgba(7,26,48,.35))}}
 @media (max-width:900px){.ah-brand .logo{min-width:0}.ah-brand .logo span{min-width:0}.ah-brand .logo small{font-size:8px;letter-spacing:.02em;white-space:nowrap}}
 @media (max-width:640px){.ah-brand .logo b{font-size:18px}.ah-brand .logo small{font-size:6.6px;letter-spacing:0}.stats b{font-size:15px}}
+
+/* ===== 메인 배너: 인물 머리가 잘리지 않게 (2026-12-07) ===== */
+.a-slide picture{display:block;width:100%;height:100%}
+.a-slide img{object-position:center 55%;max-width:1920px;margin:0 auto}
+.a-hero-tx{text-shadow:0 1px 10px rgba(7,26,48,.55)}
+.a-hero-tx .hero-cta a{text-shadow:none}
+@media (min-width:1101px){
+  .a-hero::after{background:linear-gradient(90deg,rgba(7,26,48,.8),rgba(7,26,48,.6) 24%,rgba(7,26,48,.2) 40%,rgba(7,26,48,.06) 56%,rgba(7,26,48,.06)),linear-gradient(180deg,rgba(7,26,48,.05),rgba(7,26,48,.3))}
+  .a-hero-tx>*{max-width:430px}
+  .a-hero-tx h1{font-size:46px}
+  .a-hero-tx p{font-size:17px}
+  .a-hero-tx p br{display:none}
+}
+@media (min-width:1921px){.a-slide img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}}
+@media (max-width:1100px){
+  .a-hero{height:auto;padding-top:min(62vw,440px)}
+  .a-slide{inset:0 0 auto 0;height:min(62vw,440px)}
+  .a-slide img{object-position:center 20%}
+  .a-hero::after{inset:0 0 auto 0;height:min(62vw,440px);background:linear-gradient(180deg,rgba(13,44,84,0) 62%,rgba(13,44,84,1))}
+  .a-hero-tx{position:relative;inset:auto;padding:22px 24px 44px;text-shadow:none}
+  .a-hero-tx>*{max-width:none}
+  .a-hero-dots{bottom:auto;top:calc(min(62vw,440px) - 26px)}
+  .a-notice{display:none}
+}
