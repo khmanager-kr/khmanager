@@ -697,3 +697,8 @@ body{background:#fff}
 .a-slide img{object-position:65% center}
 @media (max-width:1000px){.steps.s4{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.curri{columns:1}}
+.nb a{color:var(--navy);text-decoration:underline;word-break:break-all}
+.a-hero::after{background:linear-gradient(180deg,rgba(7,26,48,.35),rgba(7,26,48,.6))}
+@media (min-width:901px){.a-hero::after{background:linear-gradient(90deg,rgba(7,26,48,.78),rgba(7,26,48,.45) 45%,rgba(7,26,48,.15) 75%),linear-gradient(180deg,rgba(7,26,48,.1),rgba(7,26,48,.35))}}
+@media (max-width:900px){.ah-brand .logo{min-width:0}.ah-brand .logo span{min-width:0}.ah-brand .logo small{font-size:8px;letter-spacing:.02em;white-space:nowrap}}
+@media (max-width:640px){.ah-brand .logo b{font-size:18px}.ah-brand .logo small{font-size:6.6px;letter-spacing:0}.stats b{font-size:15px}}
