@@ -70,6 +70,11 @@ textarea.code{width:100%;min-height:520px;font-family:Consolas,Menlo,monospace;f
 .imgs img{width:100%;height:100px;object-fit:cover;display:block}
 .imgs span{display:block;padding:6px 8px;word-break:break-all}
 @media (max-width:800px){.grid2{grid-template-columns:1fr}}
+
+#easy .qe-head,#qPages{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}#easy a{font-weight:650;font-size:14px;text-decoration:none}
+#qPages{justify-content:flex-start;border-bottom:1px solid var(--line);gap:14px}#easy button[data-page]{font-weight:700;background:none;color:var(--sub);border:none;padding:9px 5px;border-bottom:3px solid transparent;cursor:pointer}#easy button[data-page][aria-pressed=true]{border-color:var(--blue);color:#116c68}
+#qGrid{display:grid;grid-template-columns:34% minmax(0,1fr);margin-top:22px;gap:26px}.qe-left{min-width:0}#qFind,#qText{display:block;width:100%;padding:11px 14px;border:1px solid #cbd5e1;border-radius:10px;outline-color:var(--blue);resize:vertical}#qText{margin:6px 0 10px;font-size:16px}#qCount{margin:9px 0}#qList{max-height:440px;overflow:auto;padding-right:6px}#qList button{width:100%;display:block;padding:10px 14px;text-align:left;border:1px solid transparent;border-bottom-color:var(--line);background:white;cursor:pointer;color:var(--ink);white-space:nowrap;text-overflow:ellipsis;overflow:hidden;border-radius:8px}#qList button:hover{background:var(--bg)}#qList button[aria-pressed=true]{background:#eaf8f6;border-color:#9dd6d1}#qList small,#qLabel{display:block;color:#116c68;font-weight:700;font-size:13px}#qList small{overflow:hidden;text-overflow:ellipsis}#qLabel{margin-bottom:10px}#qContent label,#qContent h3{font-weight:700;font-size:16px}#qContent h3{margin:22px 0 7px}#qReview{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f7fa;border-radius:10px;padding:15px;font-size:14px;max-height:270px;overflow:auto;color:#526174}#qReview b{display:block;color:var(--navy)}#qReview p{color:#116c68;font-weight:600}#qReview article+article{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}#qStatus{overflow-wrap:anywhere}
+@media(max-width:760px){#qGrid{grid-template-columns:minmax(0,1fr);gap:18px}#qList{max-height:165px}#qPages{gap:6px;font-size:14px}#easy .card{padding:16px}.top .in{height:auto;flex-wrap:wrap;padding:12px;gap:6px}.top b{font-size:15px}.top .sp{display:none}.top button,.top a{padding:0 8px;font-size:13px}.tabs button{padding:0 10px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -84,6 +89,7 @@ textarea.code{width:100%;min-height:520px;font-family:Consolas,Menlo,monospace;f
     <button class="btn" type="submit" style="width:100%">로그인</button>
     <p class="msg" id="loginMsg"></p>
   </form>
+  <details class="help"><summary>다른 PC에서 로그인하는 방법</summary><p>기존 PC에서 이 관리 화면에 로그인한 뒤 상단의 ‘관리자 키 복사’를 누르세요. 다른 PC에서는 개인 비밀번호 관리자를 통해 키를 가져와 위 입력란에 붙여 넣으세요.</p><p class="note">공용 PC에서는 로그인 유지를 선택하지 말고, 사용 후 로그아웃하세요. 관리자 키는 메신저나 이메일로 공유하지 마세요.</p></details>
   <details class="help"><summary>관리자 키 만드는 방법</summary>
     <ol>
       <li>GitHub <b>kpg-parkgolf</b> 계정(비밀번호는 Aside 보관함)으로 로그인한 뒤 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">키 발급 페이지</a>를 엽니다.</li>
@@ -105,6 +111,7 @@ textarea.code{width:100%;min-height:520px;font-family:Consolas,Menlo,monospace;f
   <div class="wrap">
     <nav class="tabs" id="tabs">
       <button data-t="notice" class="on">공지사항</button>
+      <button data-t="easy">페이지 간편 수정</button>
       <button data-t="hero">메인 문구</button>
       <button data-t="image">이미지</button>
       <button data-t="file">페이지 직접 수정</button>
@@ -133,6 +140,22 @@ textarea.code{width:100%;min-height:520px;font-family:Consolas,Menlo,monospace;f
       <div class="card"><div class="bar" style="margin:0"><button class="btn" id="nSave" type="button">사이트에 저장</button><span class="note" id="nState">변경 사항 없음</span></div></div>
     </section>
 
+    <section data-p="easy" class="hidden" id="easy">
+ <div class="card">
+  <div class="qe-head"><h2>페이지 간편 수정</h2><a id="qLink" target="_blank" rel="noopener">현재 페이지 보기 ↗</a></div>
+  <p class="d">본문에서 바꿀 문구를 선택하세요. 메인 배너와 공지는 상단 전용 메뉴에서 수정합니다.</p>
+  <div id="qPages" aria-label="수정할 페이지"><button data-page="index">메인 본문</button><button data-page="about">협회소개</button><button data-page="license">자격 안내</button><button data-page="apply">교육과정</button></div>
+  <div id="qGrid">
+   <div class="qe-left"><input type="search" id="qFind" aria-label="문구 검색" placeholder="문구 검색"><p class="note" id="qCount" role="status"></p><div id="qList"></div></div>
+   <div id="qContent">
+    <p id="qLabel"></p><label for="qText">수정할 문구</label><textarea id="qText" rows="4" disabled></textarea>
+    <div class="qe-head"><span class="note">줄바꿈은 그대로 적용됩니다.</span><button class="btn line sm" id="qUndo" disabled>이 문구 되돌리기</button></div>
+    <h3>변경 내용 미리보기</h3><div id="qReview"></div>
+    <div class="bar"><button class="btn blue" id="qSave" disabled>사이트에 저장</button><button class="btn line" id="qReload">다시 불러오기</button><span class="note" role="status" id="qStatus"></span></div>
+   </div>
+  </div>
+ </div>
+</section>
     <!-- 메인 문구 -->
     <section data-p="hero" class="hidden">
       <div class="card">
@@ -192,7 +215,7 @@ function putText(p,text,msg){return putRaw(p,utf8ToB64(text),msg)}
 function saveAll(list,msg){/* list: [[path,text],...] 순서대로 저장 */var i=0;function next(){if(i>=list.length)return Promise.resolve();var it=list[i++];return putText(it[0],it[1],msg+' ('+it[0]+')').then(next)}return next()}
 function busy(btn,on,label){if(on){btn.dataset.l=btn.textContent;btn.textContent=label||'저장 중...';btn.disabled=true}else{btn.textContent=btn.dataset.l||btn.textContent;btn.disabled=false}}
 function done(){toast('저장되었습니다. 1~2분 뒤 사이트에 반영됩니다.','ok')}
-function fail(e){var m=e.status===401?'관리자 키가 올바르지 않거나 만료되었습니다.':e.status===403?'이 키에는 수정 권한이 없습니다. (Contents : Read and write 필요)':e.status===409?'다른 곳에서 먼저 수정되었습니다. 새로고침 후 다시 시도하세요.':'저장 실패 : '+e.message;toast(m,'err')}
+function fail(e){var m=e.status===401?'관리자 키가 올바르지 않거나 만료되었습니다.':e.status===403?'이 키에는 수정 권한이 없습니다. (Contents : Read and write 필요)':e.status===409?'다른 곳에서 먼저 수정되었습니다. 변경 내용을 복사한 뒤 다시 불러오세요.':'저장 실패 : '+e.message;toast(m,'err')}
 function replaceBlock(html,name,inner){var a='<!--KHM:'+name+'-->',b='<!--/KHM:'+name+'-->',s=html.indexOf(a),e=html.indexOf(b);if(s<0||e<0)throw new Error(name+' 위치 표시를 찾을 수 없습니다.');return html.slice(0,s+a.length)+inner+html.slice(e)}
 function dotDate(d){return d.replace(/-/g,'.')}
 
@@ -210,13 +233,80 @@ $('logoutBtn').onclick=function(){localStorage.removeItem('khm_admin_key');sessi
 var saved=localStorage.getItem('khm_admin_key')||sessionStorage.getItem('khm_admin_key');if(saved)login(saved,!!localStorage.getItem('khm_admin_key'));
 
 /* ---------- 탭 ---------- */
+
+/* 간편 수정: 본문 안의 단순 텍스트만 교체하고 나머지 원문은 보존 */
+const qNames={index:'메인 본문',about:'협회소개',license:'자격 안내',apply:'교육과정'};
+let qPage='about',qFile=null,qItems=[],qCurrent=null,qBusy=false;
+const qDiff=()=>qItems.filter(x=>x.value!==x.base);
+function qExtract(html){
+ const a=html.indexOf('<main>'),b=html.indexOf('</main>');
+ if(a<0||b<a)throw Error('페이지 형식을 확인하세요.');
+ const mask=s=>s.replace(/[^\n]/g,' ');
+ const body=html.slice(a,b).replace(/<!--KHM:(\w+)-->[\s\S]*?<!--\/KHM:\1-->/g,mask).replace(/<!--[\s\S]*?-->|<(script|style|template|textarea|iframe)\b[^>]*>[\s\S]*?<\/\1>/gi,mask);
+ const tag=/<(h[123]|p|li|td|dd|dt|th)\b([^>]*)>((?:[^<]|<br\s*\/?>)+)<\/\1>/gi;
+ const plain=s=>{const t=document.createElement('textarea');t.innerHTML=s.replace(/<br\s*\/?>/gi,'\n');return t.value.trim()};
+ let group=qNames[qPage],hint='',number=0,items=[];
+ for(const m of body.matchAll(tag)){
+  const [whole,t,attr,raw]=m,v=plain(raw);if(!v||v==='NOTICE'||!/[^\s]/.test(v))continue;
+  if(t==='dt'||t==='th'){hint=v;continue}
+  const pos=a+m.index+whole.indexOf('>')+1;
+  if(html.slice(pos,pos+raw.length)!==raw)continue;
+  if(/^h/.test(t)){group=v.replace(/\n/g,' ');number=0;hint=''}
+  const isGrade=/class="gr"/.test(attr),isEn=/class="(?:en|eyebrow|mou-tag)"/.test(attr);
+  if(isGrade||isEn){const next=body.slice(m.index+whole.length).match(/^\s*<h[123]\b[^>]*>((?:[^<]|<br\s*\/?>)+)<\/h[123]>/i);if(isGrade&&!next)continue;group=next?plain(next[1]).replace(/\n/g,' '):qNames[qPage]}
+  const type=isGrade?'자격 등급':isEn?'영문·분류 표기':/^h/.test(t)?'제목':t==='p'&&/^[a-z ·]+$/i.test(v)?'영문 표기':t==='li'&&qPage==='apply'?(++number)+'강':t==='li'?'항목':t==='td'||t==='dd'?((attr.match(/data-l="([^"]+)"/)||[])[1]||hint||'정보'):'본문';
+  items.push({pos,end:pos+raw.length,base:v,value:v,label:group+' · '+type});hint='';
+ }
+ if(!items.length)throw Error('편집 가능한 문구를 찾지 못했습니다.');return items;
+}
+function qNode(tag,text){const e=document.createElement(tag);e.textContent=text;return e}
+function qList(){
+ const list=$('qList'),key=$('qFind').value.trim().toLowerCase();list.replaceChildren();
+ for(const x of qItems){if(![x.label,x.value,x.base].join(' ').toLowerCase().includes(key))continue;
+  const btn=qNode('button',x.value.replace(/\n/g,' '));btn.prepend(qNode('small',(x.base===x.value?'':'수정 중 · ')+x.label));btn.setAttribute('aria-pressed',x===qCurrent);btn.disabled=qBusy;btn.onclick=()=>qPick(x);list.append(btn)}
+ $('qCount').textContent=list.children.length+'개 문구'+(key?' 검색됨':'');
+}
+function qPick(x){qCurrent=x;$('qLabel').textContent=x?x.label:'';$('qText').value=x?x.value:'';qList();qPaint()}
+function qPaint(){
+ const changes=qDiff(),panel=$('qReview');panel.replaceChildren();
+ if(!changes.length)panel.textContent='수정하면 이곳에 변경 전후가 표시됩니다.';
+ for(const x of changes){const row=qNode('article','');row.append(qNode('b',x.label),qNode('div','수정 전  '+x.base),qNode('p','수정 후  '+(x.value.trim()||'내용을 입력하세요.')));panel.append(row)}
+ $('qSave').disabled=qBusy||!changes.length||changes.some(x=>!x.value.trim());$('qUndo').disabled=qBusy||!qCurrent||qCurrent.base===qCurrent.value;
+ $('qText').disabled=qBusy||!qCurrent;$('qReload').disabled=qBusy;$('qFind').disabled=qBusy||!qFile;
+ document.querySelectorAll('#qPages button').forEach(btn=>{btn.disabled=qBusy;btn.setAttribute('aria-pressed',btn.dataset.page===qPage)});
+ $('qStatus').textContent=qBusy?'처리 중…':changes.length?changes.length+'개 변경 · 저장 전':qFile?'변경 사항 없음':'';
+}
+function qInstall(file,index=-1){const items=qExtract(file.text);qFile=file;qItems=items;$('qFind').value='';qPick(items[index]||items.find(x=>x.label.endsWith(' · 본문')&&x.value.length>26)||items[0])}
+async function qLoad(p){
+ if(qBusy||!Object.hasOwn(qNames,p))return;
+ if(qDiff().length&&!confirm('저장하지 않은 수정을 버리고 다시 불러올까요?'))return;
+ qPage=p;qBusy=true;qFile=null;qItems=[];qPick(null);$('qLink').href='../'+p+'.html';
+ try{qInstall(await getFile(p+'.html'))}catch(e){toast('불러오지 못했습니다. 다시 불러오기를 눌러 주세요.','err')}
+ finally{qBusy=false;qList();qPaint();if(!qFile)$('qStatus').textContent='불러오기 실패'}
+}
+$('qText').oninput=()=>{if(!qCurrent||qBusy)return;qCurrent.value=$('qText').value;qList();qPaint()};
+$('qFind').oninput=()=>{qList();if($('qList').childElementCount===1)$('qList').firstChild.click()};$('qUndo').onclick=()=>{qCurrent.value=qCurrent.base;qPick(qCurrent)};
+$('qReload').onclick=()=>qLoad(qPage);document.querySelectorAll('#qPages button').forEach(btn=>btn.onclick=()=>{if(qPage!==btn.dataset.page)qLoad(btn.dataset.page)});
+$('qSave').onclick=async()=>{
+ const changes=qDiff();if(qBusy||!qFile||!changes.length||changes.some(x=>!x.value.trim()))return;
+ if(!confirm(qNames[qPage]+' 문구 '+changes.length+'개를 실제 홈페이지에 저장할까요?\n선택한 페이지에만 반영됩니다.'))return;
+ qBusy=true;qList();qPaint();let msg='';
+ try{
+  let text=qFile.text;for(const x of changes.reverse())text=text.slice(0,x.pos)+esc(x.value.trim()).replace(/\n/g,'<br>')+text.slice(x.end);
+  const check=qExtract(text);if(check.length!==qItems.length||check.some((x,i)=>x.base!==qItems[i].value.trim()))throw Error('문구 형식을 확인하세요.');
+  const result=await gh('/contents/'+qPage+'.html',{method:'PUT',body:JSON.stringify({message:'관리자: '+qNames[qPage]+' 문구 '+changes.length+'개 수정',branch:BRANCH,sha:qFile.sha,content:utf8ToB64(text)})});
+  qInstall({text,sha:result.content.sha},qItems.indexOf(qCurrent));loaded.log=0;done();msg='저장 완료 · 1~2분 뒤 반영';
+ }catch(e){msg=e.status===409||e.status===422?'다른 수정과 충돌했습니다. 수정 문구를 복사한 뒤 다시 불러오세요.':'저장하지 못했습니다. 입력한 문구는 유지됩니다.';fail(e)}
+ finally{qBusy=false;qList();qPaint();$('qStatus').textContent=msg}
+};
+
 var loaded={};
 document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){
   document.querySelectorAll('#tabs button').forEach(function(x){x.classList.toggle('on',x===b)});
   document.querySelectorAll('[data-p]').forEach(function(s){s.classList.toggle('hidden',s.dataset.p!==b.dataset.t)});
-  if(!loaded[b.dataset.t]){loaded[b.dataset.t]=1;({hero:loadHero,image:loadImages,file:loadFileList,log:loadLog}[b.dataset.t]||function(){})()}
+  if(!loaded[b.dataset.t]){loaded[b.dataset.t]=1;({easy:()=>qLoad(qPage),hero:loadHero,image:loadImages,file:loadFileList,log:loadLog}[b.dataset.t]||function(){})()}
 }});
-function init(){loaded.notice=1;loadNotices()}
+function init(){loaded.notice=1;loadNotices();if(location.hash==="#easy")document.querySelector('[data-t="easy"]').click()}
 
 /* ---------- 공지사항 ---------- */
 var notices=[],editIdx=-1,dirty=false;
@@ -270,19 +360,19 @@ $('iUp').onclick=function(){var btn=this,files=[].slice.call($('iFile').files);i
   next().then(function(){done();$('iFile').value='';setTimeout(loadImages,1500)}).catch(fail).then(function(){busy(btn,false)})};
 
 /* ---------- 직접 수정 ---------- */
-var curFile=null;
+var curFile=null,curSha=null;
 function loadFileList(){gh('/contents?ref='+BRANCH+'&t='+Date.now()).then(function(list){var sel=$('fSel');sel.innerHTML='';
   var names={'index.html':'메인','about.html':'협회소개','license.html':'자격 안내','notice.html':'공지사항','apply.html':'교육과정','404.html':'404 페이지','style.css':'디자인(CSS)','sitemap.xml':'사이트맵','rss.xml':'RSS','robots.txt':'robots.txt'};
   list.filter(function(f){return f.type==='file'&&names[f.name]}).sort(function(a,b){return Object.keys(names).indexOf(a.name)-Object.keys(names).indexOf(b.name)}).forEach(function(f){var o=document.createElement('option');o.value=f.name;o.textContent=names[f.name]+' ('+f.name+')';sel.appendChild(o)})}).catch(fail)}
-$('fLoad').onclick=function(){var p=$('fSel').value;if(!p)return;getFile(p).then(function(f){curFile=p;$('fText').value=f.text;$('fInfo').textContent=p+' 불러옴'}).catch(fail)};
+$('fLoad').onclick=function(){var p=$('fSel').value;if(!p)return;getFile(p).then(function(f){curFile=p;curSha=f.sha;$('fText').value=f.text;$('fInfo').textContent=p+' 불러옴'}).catch(fail)};
 $('fSave').onclick=function(){var btn=this;if(!curFile){toast('먼저 파일을 불러오세요.','err');return}if(!confirm(curFile+' 파일을 저장할까요?'))return;
-  busy(btn,true);putText(curFile,$('fText').value,'관리자: '+curFile+' 직접 수정').then(done).catch(fail).then(function(){busy(btn,false)})};
+  if(curFile!==$('fSel').value){toast('선택한 파일을 먼저 불러오세요.','err');return}busy(btn,true);$('fLoad').disabled=true;$('fText').readOnly=true;gh('/contents/'+encodeURI(curFile),{method:'PUT',body:JSON.stringify({message:'관리자: '+curFile+' 직접 수정',content:utf8ToB64($('fText').value),branch:BRANCH,sha:curSha})}).then(function(r){curSha=r.content.sha;done()}).catch(fail).finally(function(){busy(btn,false);$('fLoad').disabled=false;$('fText').readOnly=false})};
 
 /* ---------- 기록 ---------- */
-function loadLog(){gh('/commits?sha='+BRANCH+'&per_page=20').then(function(list){var ul=$('logList');ul.innerHTML='';
+function loadLog(){loaded.log=0;gh('/commits?sha='+BRANCH+'&per_page=20').then(function(list){var ul=$('logList');ul.innerHTML='';
   list.forEach(function(c){var d=new Date(c.commit.author.date);var li=document.createElement('li');li.innerHTML='<span>'+d.toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})+'</span>'+esc(c.commit.message.split('\n')[0]);ul.appendChild(li)})}).catch(fail)}
 
-window.addEventListener('beforeunload',function(e){if(dirty){e.preventDefault();e.returnValue=''}});
+window.addEventListener('beforeunload',function(e){if(dirty||qBusy||qDiff().length){e.preventDefault();e.returnValue=''}});
 })();
 </script>
 </body>
